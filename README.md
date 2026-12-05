@@ -10,7 +10,7 @@
 [![SciPy](https://img.shields.io/badge/scipy-1.15-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
 [![fea_engine](https://img.shields.io/badge/fea__engine-25705ea-2E7D32?logo=github&logoColor=white)](https://github.com/abhi2k16/fea-rom-computation-suite/tree/25705ea/fea_engine)
 [![rom_engine](https://img.shields.io/badge/rom__engine-25705ea-6A1B9A?logo=github&logoColor=white)](https://github.com/abhi2k16/fea-rom-computation-suite/tree/25705ea/rom_engine)
-[![License](https://img.shields.io/badge/license-TBD-lightgrey)](#license)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
 
 *Does a reduced-order model that predicts a new load well also predict a new **modal mixture** well?*<br>
 Two clamped–clamped beams, five model families, and a test protocol that varies the mixture on purpose.
@@ -245,7 +245,7 @@ python stage3_even_force.py
 | 2 | `evidence_map.pdf` | `figures/make_evidence_map.py` |
 | 3 | `mixture_test.pdf` | `figures/make_mixture_figure.py` |
 | 4 | `beam_geometry.pdf` | `figures/make_geometry_figure.py` |
-| 5 | `illustration_t2.png` | `figures/make_figures.py` |
+| 5 | `illustration_t2.pdf` | `figures/make_t2_figure.py` |
 | 6 | `t2_strain.pdf` | `figures/make_strain_figure.py` |
 | 7 | `mode_error.pdf` | `figures/make_mode_error_figure.py` |
 | 8 | `curved_beam_geometry.pdf` | `figures/make_curved_beam_geometry.py` |
@@ -286,4 +286,4 @@ If you use this code, please cite the review:
 
 ## License
 
-*To be added.*
+This project is licensed under the [MIT License](LICENSE).

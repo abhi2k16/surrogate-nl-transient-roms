@@ -1,4 +1,4 @@
-"""Manuscript figures: study selection, evidence map and the numerical illustration (Section 4.6).
+"""Manuscript figures: study selection, evidence map and mode errors by case (Figure 5 is in make_t2_figure.py).
 
 Usage: python -I make_figures.py
 Reads extraction/Data extraction.xlsx and benchmarks/mixture-benchmark/results/stage2/correction/merged/results.json.
@@ -142,30 +142,7 @@ def illustration():
     data = json.loads((ROOT / "benchmarks" / "mixture-benchmark" / "results" / "stage2" / "correction" / "merged" / "results.json")
                       .read_text(encoding="utf-8"))["cases"]
     modes = (1, 3, 5)
-    t2 = data["T2"]["groups"]["M2_large"]
-    own = [t2["measures"]["history"][i]["median"] for i in range(3)]
-    energy = [t2["measures"]["common"][i]["median"] for i in range(3)]
-    field = t2["field"]["field"]
-    assert (round(own[2], 1), round(energy[2], 3), round(energy[1], 3), round(field, 3)) == (1.5, 0.014, 0.052, 0.032)
-    fig, ax = plt.subplots(figsize=(5.2, 2.7))
-    x = np.arange(3)
-    ax.axhline(field, color=INK, linewidth=1.0, linestyle=(0, (4, 3)))
-    ax.text(2.45, field * 0.9, f"combined field error {field:.3f}%", ha="right", va="top", fontsize=7.5)
-    for values, label, marker, colour, shift in ((own, "Mode error (own peak)", "o", "#257de0", -0.09),
-                                                 (energy, "Energy-scaled displacement error", "s", "#f47230", 0.09)):
-        ax.plot(x + shift, values, marker=marker, linestyle="none", color=colour, markersize=7, label=label)
-        for xi, v in zip(x + shift, values):
-            ax.annotate(f"{v:.2g}", (xi, v), textcoords="offset points", xytext=(-8 if shift < 0 else 8, 0),
-                        ha="right" if shift < 0 else "left", va="center", fontsize=7)
-    ax.set_yscale("log")
-    ax.set_ylim(0.007, 4)
-    ax.set_xlim(-0.5, 2.5)
-    ax.set_xticks(x, [f"Mode {m}" for m in modes])
-    ax.set_ylabel("Error, % (log scale)")
-    ax.grid(axis="y", color=GRID, linewidth=0.5)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, loc="upper left", fontsize=7.5)
-    save(fig, "illustration_t2.png")
+    # Figure 5 (illustration_t2) is drawn by make_t2_figure.py.
 
     cases = ["T1", "T2", "T3", "T4", "T5a", "T5b", "T6"]
     groups = [("M0", "M0_none"), ("M1", "M1_large"), ("M2", "M2_large"), ("M3", "M3_large"), ("M4", "M4_large")]
